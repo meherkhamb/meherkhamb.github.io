@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Portfolio of Chetan Meherkhamb, B.Tech IT student focused on Data Analytics and Data Science.">
+<title>Chetan Meherkhamb | Data Analytics &amp; Data Science</title>
+<style>
+:root{--bg:#090a1a;--panel:rgba(255,255,255,.045);--text:#f4f4ff;--muted:#b4b6d6;--a:#8b7cff;--b:#35d6ed;--c:#ff7ab6;--line:rgba(255,255,255,.11);--grad:linear-gradient(100deg,var(--b),var(--a),var(--c))}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,'Segoe UI',Arial,sans-serif;overflow-x:hidden}
+a{color:var(--b);text-decoration:none}a:focus-visible{outline:2px solid var(--b);outline-offset:3px}
+.wrap{width:min(1080px,90%);margin:auto}
+.blob{position:fixed;width:46vmax;height:46vmax;border-radius:50%;z-index:-1;pointer-events:none;opacity:.22;animation:drift 18s ease-in-out infinite alternate}
+.blob.one{background:radial-gradient(circle,var(--a),transparent 65%);top:-15vmax;left:-12vmax}
+.blob.two{background:radial-gradient(circle,var(--b),transparent 65%);bottom:-18vmax;right:-12vmax;animation-delay:-6s}
+.blob.three{background:radial-gradient(circle,var(--c),transparent 65%);top:30%;right:20%;opacity:.12;animation-delay:-12s}
+#progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--grad);transform:scaleX(0);transform-origin:left;z-index:20}
+header{position:sticky;top:0;background:rgba(9,10,26,.82);border-bottom:1px solid var(--line);backdrop-filter:blur(12px);z-index:10}
+.nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:15px 0}
+.brand{font-weight:800;letter-spacing:1px;color:var(--text)}
+.navlinks{display:flex;gap:22px;font-size:14px;flex-wrap:wrap}
+.navlinks a{color:var(--muted);position:relative;transition:color .25s}
+.navlinks a::after{content:'';position:absolute;left:0;bottom:-3px;height:2px;width:100%;background:var(--grad);transform:scaleX(0);transition:transform .3s}
+.navlinks a:hover,.navlinks a.active{color:var(--text)}.navlinks a:hover::after,.navlinks a.active::after{transform:scaleX(1)}
+.hero{padding:90px 0 60px;display:grid;grid-template-columns:1.5fr .8fr;gap:40px;align-items:center}
+.hero>div>*{animation:rise .8s both}.hero>div>:nth-child(2){animation-delay:.12s}.hero>div>:nth-child(3){animation-delay:.24s}.hero>div>:nth-child(4){animation-delay:.36s}.hero>div>:nth-child(5){animation-delay:.48s}
+.eyebrow{color:var(--b);font-weight:700;text-transform:uppercase;letter-spacing:2px;font-size:12px}
+h1{font-size:clamp(38px,6vw,66px);line-height:1.1;margin:14px 0}
+.gradient{background:linear-gradient(90deg,var(--b),var(--a),var(--c),var(--b));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+.role{font-size:21px;font-weight:700;min-height:35px}#typed{color:var(--c)}
+.cursor{display:inline-block;width:2px;height:1em;background:var(--c);margin-left:3px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+.hero p{color:var(--muted);max-width:640px;font-size:18px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:11px 20px;border:1px solid var(--a);border-radius:30px;font-weight:700;color:var(--text);transition:transform .25s,box-shadow .25s;overflow-wrap:anywhere}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(139,124,255,.4)}
+.btn.primary{background:var(--grad);border-color:transparent;color:#0b0b1c}
+.profile{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:32px 24px;text-align:center;animation:float 6s ease-in-out infinite}
+.ring{width:136px;height:136px;margin:0 auto 18px;position:relative;display:grid;place-items:center}
+.ring::before{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--b),var(--a),var(--c),var(--b));animation:spin 5s linear infinite}
+.avatar{position:relative;width:122px;height:122px;border-radius:50%;background:#12132b;display:grid;place-items:center;font-size:42px;font-weight:800}
+.profile strong{display:block;font-size:20px}.profile small{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding-bottom:55px}
+.stat{text-align:center;padding:18px 8px}.stat b{display:block;font-size:34px;color:var(--b);line-height:1.2}.stat span{font-size:13px;color:var(--muted)}
+section{padding:60px 0;border-top:1px solid var(--line)}
+h2{font-size:30px;margin:0 0 26px}h2::after{content:'';display:block;width:56px;height:4px;border-radius:4px;background:var(--grad);margin-top:8px;transition:width .8s .3s}
+.js .reveal h2::after{width:0}.js .reveal.show h2::after{width:56px}
+.lead{color:var(--muted);max-width:800px;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card,.stat,.contactbox{background:var(--panel);border:1px solid var(--line);border-radius:18px}
+.card{padding:24px;position:relative;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
+.card::before{content:'';position:absolute;inset:0;background:radial-gradient(260px circle at var(--x,50%) var(--y,0%),rgba(139,124,255,.2),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover{transform:translateY(-6px);border-color:var(--a);box-shadow:0 18px 40px rgba(0,0,0,.35)}.card:hover::before{opacity:1}
+.card h3{margin:0 0 10px;font-size:19px;line-height:1.35}.card p,.card ul{margin:0;color:var(--muted)}.card ul{padding-left:18px}
+.tags,.skills{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.tag,.skill{font-size:12px;padding:5px 11px;border-radius:20px;background:rgba(53,214,237,.1);color:#c6f4fb;border:1px solid rgba(53,214,237,.3)}
+.skill{font-size:14px;background:rgba(139,124,255,.13);border-color:rgba(139,124,255,.38);color:#e2deff;transition:transform .2s,background .2s}
+.skill:hover{transform:translateY(-3px) scale(1.05);background:rgba(255,122,182,.22)}
+.skills{margin:0}
+.timeline{position:relative;padding-left:28px}
+.timeline::before{content:'';position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--b),var(--a),var(--c));transform-origin:top;transition:transform 1.4s ease}
+.js .timeline::before{transform:scaleY(0)}.js .show .timeline::before{transform:scaleY(1)}
+.item{position:relative;margin-bottom:26px}.item::before{content:'';position:absolute;left:-28px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--b);animation:pulse 2.2s infinite}
+.item h3{margin:0;font-size:19px}.item small{color:var(--c);font-weight:700}.item p{color:var(--muted);margin:5px 0}
+.contactbox{padding:28px}.contactbox p{color:var(--muted);margin-top:0}
+footer{padding:28px 0;text-align:center;color:var(--muted);font-size:13px}
+.js .reveal{opacity:0;transform:translateY(34px);transition:opacity .7s,transform .7s}.js .reveal.show{opacity:1;transform:none}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+@keyframes drift{to{transform:translate(10vmax,7vmax) scale(1.2)}}
+@keyframes shine{to{background-position:300% 0}}
+@keyframes blink{50%{opacity:0}}
+@keyframes float{50%{transform:translateY(-12px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(53,214,237,.6)}100%{box-shadow:0 0 0 12px rgba(53,214,237,0)}}
+@media(max-width:700px){.hero{grid-template-columns:1fr;padding:55px 0 40px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.navlinks{gap:14px;font-size:13px}header{position:static}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<div class="blob one"></div><div class="blob two"></div><div class="blob three"></div><div id="progress"></div>
+<header><div class="wrap nav"><a class="brand" href="#home">CHETAN MEHERKHAMB</a><nav class="navlinks"><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a></nav></div></header>
+<main class="wrap">
+<section class="hero" id="home" style="border:0"><div>
+<div class="eyebrow">Data Analytics · Data Science</div>
+<h1>Hi, I'm <span class="gradient">Chetan.</span><br>Turning data into insights.</h1>
+<div class="role">I work with <span id="typed">Python &amp; SQL</span><span class="cursor"></span></div>
+<p>B.Tech Information Technology student building practical, data-driven solutions with Python, SQL, Power BI and machine learning.</p>
+<div class="actions"><a class="btn primary" href="#projects">View my projects</a><a class="btn" href="mailto:meherkhambchetan@gmail.com">Contact me</a></div>
+</div>
+<aside class="profile"><div class="ring"><div class="avatar">CM</div></div><strong>Chetan Meherkhamb</strong><small>Aspiring Data Analyst &amp; Data Scientist</small><div class="tags" style="justify-content:center"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Power BI</span></div></aside></section>
+<div class="stats reveal"><div class="stat"><b data-count="2" data-suffix="">2</b><span>Internships</span></div><div class="stat"><b data-count="2" data-suffix="">2</b><span>Featured projects</span></div><div class="stat"><b data-count="2000" data-suffix="+">2,000+</b><span>Cricket records cleaned</span></div><div class="stat"><b data-count="45" data-suffix="">45</b><span>T20 matches analysed</span></div></div>
+<section id="about" class="reveal"><h2>About Me</h2><p class="lead">I am a final-semester B.Tech Information Technology student with a strong interest in Data Analytics, Data Science and Data Engineering. I enjoy cleaning and exploring data, finding patterns, building dashboards and applying machine learning to real-world problems.</p></section>
+<section id="projects" class="reveal"><h2>Featured Projects</h2><div class="grid">
+<article class="card"><h3>End-to-End Cricket Data Analytics</h3><ul><li>Built an analytics pipeline on T20 World Cup 2022 data covering 45 matches and 16 teams</li><li>Scraped and cleaned 2,000+ batting, bowling and match records</li><li>Performed statistical analysis and created interactive Power BI dashboards</li></ul><div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">MySQL</span><span class="tag">Power BI</span><span class="tag">Bright Data</span></div></article>
+<article class="card"><h3>Smart PPE Compliance &amp; Worker Risk Prediction</h3><ul><li>Developed an AI-powered worker safety platform that detects PPE in live CCTV feeds</li><li>Identifies workers using DeepFace</li><li>Presents compliance scores, risk heatmaps, PDF reports and real-time alerts</li></ul><div class="tags"><span class="tag">Python</span><span class="tag">YOLOv11</span><span class="tag">OpenCV</span><span class="tag">DeepFace</span><span class="tag">PostgreSQL</span><span class="tag">FastAPI</span></div></article>
+</div></section>
+<section id="skills" class="reveal"><h2>Technical Skills</h2><div class="grid">
+<article class="card"><h3>Programming</h3><div class="skills"><span class="skill">Python</span><span class="skill">SQL</span><span class="skill">Java</span></div></article>
+<article class="card"><h3>Analytics &amp; Visualisation</h3><div class="skills"><span class="skill">Power BI</span><span class="skill">Excel</span><span class="skill">Pandas</span><span class="skill">NumPy</span><span class="skill">Matplotlib</span><span class="skill">Seaborn</span><span class="skill">EDA</span><span class="skill">Data Cleaning</span></div></article>
+<article class="card"><h3>Machine Learning &amp; Vision</h3><div class="skills"><span class="skill">Machine Learning</span><span class="skill">Scikit-learn</span><span class="skill">Feature Engineering</span><span class="skill">OpenCV</span><span class="skill">YOLOv11</span></div></article>
+<article class="card"><h3>Data, Backend &amp; Tools</h3><div class="skills"><span class="skill">MySQL</span><span class="skill">PostgreSQL</span><span class="skill">MongoDB</span><span class="skill">ETL &amp; Data Pipelines</span><span class="skill">FastAPI</span><span class="skill">Git &amp; GitHub</span></div></article>
+</div></section>
+<section id="experience" class="reveal"><h2>Experience</h2><div class="timeline">
+<div class="item"><h3>Data Science Intern, The Skybrisk</h3><small>June 2026 · Remote</small><p>Worked on real-world data science projects under mentorship with structured performance evaluations.</p></div>
+<div class="item"><h3>Machine Learning Intern, Cognifyz IT Solutions Pvt. Ltd.</h3><small>May 2026 · Remote</small><p>Collected, cleaned and analysed datasets using Python, SQL and MySQL to support machine learning model development. Built and tested ML solutions and presented findings through reports and presentations.</p></div>
+</div></section>
+<section id="education" class="reveal"><h2>Education &amp; Certifications</h2><div class="grid">
+<article class="card"><h3>B.Tech, Information Technology</h3><p>Sanjivani College of Engineering, Kopargaon<br>Pursuing · 2027</p></article>
+<article class="card"><h3>Certifications</h3><ul><li>Python Programming: Data Structures and Algorithms (NPTEL)</li><li>Data Science Methods and Algorithms</li><li>Full Stack Web Development</li><li>Machine Learning Using Python (Udemy)</li></ul></article>
+</div></section>
+<section id="contact" class="reveal"><h2>Let's Connect</h2><div class="contactbox"><p>I'm interested in opportunities in Data Analytics, Data Science and related fields. Feel free to reach out.</p>
+<div class="actions"><a class="btn primary" href="mailto:meherkhambchetan@gmail.com">meherkhambchetan@gmail.com</a><a class="btn" href="https://github.com/meherkhambchetan" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://linkedin.com/in/meherkhamb-chetan" target="_blank" rel="noopener">LinkedIn</a></div></div></section>
+</main><footer>© 2026 Chetan Meherkhamb · Portfolio</footer>
+<script>
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const bar = document.getElementById('progress');
+const links = [...document.querySelectorAll('.navlinks a')];
+function onScroll(){
+  const max = document.documentElement.scrollHeight - innerHeight;
+  bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+  let current = '';
+  document.querySelectorAll('section[id]').forEach(s => { if (s.getBoundingClientRect().top < innerHeight * .4) current = s.id; });
+  if (max - scrollY < 4) current = 'contact';
+  links.forEach(a => a.classList.toggle('active', a.hash === '#' + current));
+}
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+function count(el){
+  const end = +el.dataset.count, start = performance.now();
+  (function step(now){
+    const p = Math.min(Math.max((now - start) / 1400, 0), 1);
+    el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))).toLocaleString('en-US') + el.dataset.suffix;
+    if (p < 1) requestAnimationFrame(step);
+  })(start);
+}
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('show');
+    if (!still) e.target.querySelectorAll('[data-count]').forEach(count);
+    io.unobserve(e.target);
+  }), {threshold:.08});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+} else document.documentElement.classList.remove('js');
+
+document.querySelectorAll('.card').forEach(c => c.addEventListener('pointermove', e => {
+  const r = c.getBoundingClientRect();
+  c.style.setProperty('--x', e.clientX - r.left + 'px');
+  c.style.setProperty('--y', e.clientY - r.top + 'px');
+}));
+
+if (!still) {
+  const words = ['Python & SQL', 'Power BI dashboards', 'machine learning', 'data pipelines'];
+  const out = document.getElementById('typed');
+  let w = 0, n = words[0].length, dir = -1;
+  (function type(){
+    n += dir;
+    out.textContent = words[w].slice(0, n);
+    let wait = dir > 0 ? 80 : 40;
+    if (n === words[w].length) { dir = -1; wait = 1800; }
+    else if (n === 0) { dir = 1; w = (w + 1) % words.length; wait = 300; }
+    setTimeout(type, wait);
+  })();
+}
+</script>
+</body></html>
