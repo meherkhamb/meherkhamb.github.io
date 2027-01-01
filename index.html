@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chetan Meherkhamb | IT Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* Colours */
+:root{--pink:#ff5fae;--purple:#a970ff;--blue:#4cb4ff;--bg:#100a2b;--card:#1b1245;--text:#f4f0ff;--muted:#bdb3e3;
+--grad:linear-gradient(100deg,var(--pink),var(--purple),var(--blue))}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Sora,'Segoe UI',system-ui,sans-serif}
+a{color:inherit;text-decoration:none}:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.wrap{width:min(1100px,90%);margin:auto}
+h1{font-size:clamp(36px,4.4vw,58px);line-height:1.02;margin:22px 0 14px;letter-spacing:-.03em}
+h2{font-size:clamp(30px,5vw,52px);line-height:1.1;margin:0 0 30px}
+h3{margin:0 0 10px;line-height:1.3}
+.project h3{font-size:clamp(22px,3vw,32px)}
+.facts{display:flex;flex-wrap:wrap;gap:28px;color:var(--muted)}.facts b{display:block;font-size:40px;line-height:1.2;color:var(--pink)}
+section{padding-top:90px}
+
+/* Navigation and buttons */
+nav{position:sticky;top:0;z-index:5;background:rgba(16,10,43,.85);backdrop-filter:blur(10px)}
+nav div{display:flex;flex-wrap:wrap;gap:20px;align-items:center;padding:14px 0;font-size:14px}nav b{margin-right:auto}
+.btn{display:inline-block;padding:11px 20px;border-radius:40px;border:1px solid var(--purple);background:none;color:inherit;font:600 14px Sora,'Segoe UI',system-ui,sans-serif;cursor:pointer;overflow-wrap:anywhere}
+.btn.main{background:var(--grad);border-color:transparent;color:#120a30}
+
+/* Hero: profile on the left, 3D skill globe on the right */
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:center;min-height:min(calc(100svh - 120px),640px);padding:30px 0}
+.me{display:flex;gap:14px;align-items:center}.me small{display:block;color:var(--muted)}
+.avatar{position:relative;flex:none;width:84px;height:84px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-size:26px;font-weight:800;color:#120a30}
+.avatar img{position:absolute;inset:3px;width:78px;height:78px;border-radius:50%;object-fit:cover}
+.hero p{color:var(--muted);max-width:500px}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+#globe{width:100%;aspect-ratio:1;max-height:560px;cursor:grab;touch-action:pan-y}
+
+/* Projects: cards stack on top of each other while scrolling */
+.project{position:sticky;top:80px;background:var(--card);border:1px solid #3a2b7a;border-radius:28px;padding:clamp(22px,4vw,48px);margin-bottom:40px;box-shadow:0 -14px 40px #0008}
+.project:nth-of-type(2){top:104px}
+.project p{color:var(--muted);max-width:720px}
+.flow{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0;padding:0;list-style:none;counter-reset:s}
+.flow li{flex:1;min-width:130px;padding:16px;border-radius:16px;background:var(--bg);border:2px solid transparent;counter-increment:s;transition:.3s}
+.flow li::before{content:counter(s);display:block;color:var(--blue);font-weight:800}
+.flow li.lit{border-color:var(--pink);transform:translateY(-6px)}
+.tools{color:var(--blue);font-size:14px}
+
+/* Roles */
+.roles ul{display:flex;flex-wrap:wrap;gap:12px;padding:0;margin:0;list-style:none}
+.roles li{padding:10px 18px;border-radius:40px;border:1px solid var(--purple);background:var(--card)}
+
+/* Skills list */
+.skills div{display:grid;grid-template-columns:240px 1fr;gap:20px;padding:20px 0;border-top:1px solid #3a2b7a}
+.skills p{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.skills span{padding:5px 14px;border-radius:30px;background:var(--card);border:1px solid #3a2b7a;font-size:14px}
+
+/* Journey drawn like a git history */
+.git{list-style:none;padding:0;margin:0}
+.git li{position:relative;padding:0 0 34px 64px}
+.git li::before{content:'';position:absolute;left:11px;top:0;bottom:0;width:3px;background:var(--purple)}
+.git li:last-child::before{bottom:auto;height:10px}
+.git li::after{content:'';position:absolute;left:4px;top:4px;width:17px;height:17px;border-radius:50%;background:var(--bg);border:4px solid var(--pink)}
+.git li.branch::after{left:30px;border-color:var(--blue)}
+.git li.branch span{position:absolute;left:13px;top:11px;width:20px;height:3px;background:var(--blue)}
+.git small{color:var(--blue)}.git p{margin:0;color:var(--muted)}
+
+/* Contact */
+.contact{margin-top:110px;padding:80px 0;background:var(--grad);color:#120a30}
+.contact .btn{border-color:#120a30}.contact .btn.main{background:#120a30;color:#fff}
+
+/* Phones */
+@media(max-width:760px){.hero{grid-template-columns:1fr}.project,.project:nth-of-type(2){position:static}.skills div{grid-template-columns:1fr;gap:4px}nav div{gap:6px 16px}nav b{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flow li{transition:none}}
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav><div class="wrap"><b>Chetan Meherkhamb</b><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#contact">Contact</a></div></nav>
+
+<main>
+<!-- Hero: profile and skill globe -->
+<div class="wrap hero">
+  <div>
+    <!-- Put photo.jpg beside this file; "CM" shows until then -->
+    <div class="me"><div class="avatar">CM<img src="photo.jpg" alt="Chetan Meherkhamb" onerror="this.remove()"></div>
+      <div><b>Chetan Meherkhamb</b><small>IT engineer: software, data and machine learning</small></div></div>
+    <h1>I turn data and code into working solutions.</h1>
+    <p>Final-year B.Tech IT student with hands-on work in Python, SQL, backend APIs, dashboards and machine learning.</p>
+    <div class="row"><a class="btn main" href="#projects">See my projects</a><a class="btn" href="mailto:meherkhambchetan@gmail.com">Email me</a></div>
+  </div>
+  <canvas id="globe" role="img" aria-label="Rotating globe of Chetan's skills. Drag to spin."></canvas>
+</div>
+
+<!-- Projects -->
+<section id="projects" class="wrap">
+  <h2>Things I've built</h2>
+  <article class="project">
+    <h3>End-to-End Cricket Data Analytics</h3>
+    <div class="facts"><span><b>45</b>matches</span><span><b>16</b>teams</span><span><b>2,000+</b>records</span></div>
+    <p>Built a pipeline on T20 World Cup 2022 data: scraped and cleaned batting, bowling and match records, ran statistical analysis and created interactive dashboards.</p>
+    <ol class="flow"><li>Scrape</li><li>Clean</li><li>Store</li><li>Analyse</li><li>Visualise</li></ol>
+    <div class="tools">Python, Pandas, MySQL, Power BI, Bright Data</div>
+  </article>
+  <article class="project">
+    <h3>Smart PPE Compliance &amp; Worker Risk Prediction</h3>
+    <p>An AI safety platform that detects PPE in live CCTV feeds, identifies workers, and delivers compliance scores, risk heatmaps, PDF reports and real-time alerts.</p>
+    <ol class="flow"><li>CCTV feed</li><li>Detect PPE</li><li>Identify</li><li>Score risk</li><li>Alert</li></ol>
+    <div class="tools">Python, YOLOv11, OpenCV, DeepFace, PostgreSQL, FastAPI</div>
+  </article>
+</section>
+
+<!-- Roles: edit this list to match the job you are applying for -->
+<section class="wrap roles">
+  <h2>Roles I'm ready for</h2>
+  <ul><li>Software Developer</li><li>Python / Backend Developer</li><li>Data Analyst</li><li>Data Scientist</li><li>Machine Learning Engineer</li><li>Data Engineer</li></ul>
+</section>
+
+<!-- Skills -->
+<section id="skills" class="wrap skills">
+  <h2>My toolkit</h2>
+  <div><h3>Programming</h3><p><span>Python</span><span>SQL</span><span>Java</span></p></div>
+  <div><h3>Analytics</h3><p><span>Power BI</span><span>Excel</span><span>Pandas</span><span>NumPy</span><span>Matplotlib</span><span>Seaborn</span><span>EDA</span><span>Data Cleaning</span></p></div>
+  <div><h3>ML and vision</h3><p><span>Machine Learning</span><span>Scikit-learn</span><span>Feature Engineering</span><span>OpenCV</span><span>YOLOv11</span></p></div>
+  <div><h3>Data and backend</h3><p><span>MySQL</span><span>PostgreSQL</span><span>MongoDB</span><span>ETL Pipelines</span><span>FastAPI</span><span>Git &amp; GitHub</span></p></div>
+</section>
+
+<!-- Experience, education, certifications (newest first) -->
+<section id="journey" class="wrap">
+  <h2>My journey</h2>
+  <ul class="git">
+    <li><small>Class of 2027</small><h3>B.Tech, Information Technology</h3><p>Sanjivani College of Engineering, Kopargaon</p></li>
+    <li class="branch"><span></span><small>June 2026, remote</small><h3>Data Science Intern, The Skybrisk</h3><p>Real-world data science projects under mentorship with structured performance evaluations.</p></li>
+    <li class="branch"><span></span><small>May 2026, remote</small><h3>Machine Learning Intern, Cognifyz IT Solutions Pvt. Ltd.</h3><p>Cleaned and analysed datasets with Python, SQL and MySQL, built and tested ML solutions and presented findings.</p></li>
+    <li><small>Certifications</small><p>Python Programming: Data Structures and Algorithms (NPTEL)<br>Data Science Methods and Algorithms<br>Full Stack Web Development<br>Machine Learning Using Python (Udemy)</p></li>
+  </ul>
+</section>
+
+<!-- Contact -->
+<div id="contact" class="contact"><div class="wrap">
+  <h2>Let's work together.</h2>
+  <p>I'm open to entry-level roles in software development, data and machine learning.</p>
+  <div class="row"><a class="btn main" href="mailto:meherkhambchetan@gmail.com">meherkhambchetan@gmail.com</a><a class="btn" href="https://github.com/meherkhamb">GitHub</a><a class="btn" href="https://linkedin.com/in/meherkhamb-chetan">LinkedIn</a></div>
+</div></div>
+</main>
+
+<script>
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Pipelines: light up one step at a time
+if (!still) document.querySelectorAll('.flow').forEach(f => {
+  let i = 0;
+  setInterval(() => { [...f.children].forEach((li, n) => li.classList.toggle('lit', n === i % f.children.length)); i++; }, 900);
+});
+
+// Skill globe: words spread evenly on a sphere, then rotated and drawn
+const words = ['Python','SQL','Power BI','Pandas','NumPy','Java','MySQL','PostgreSQL','MongoDB','FastAPI','OpenCV','YOLOv11','DeepFace','Scikit-learn','Excel','Seaborn','Matplotlib','ETL','Git','EDA'];
+const pts = words.map((w, i) => {
+  const y = 1 - 2 * (i + .5) / words.length, r = Math.sqrt(1 - y * y), a = i * 2.39996;
+  return { w, x: Math.cos(a) * r, y, z: Math.sin(a) * r };
+});
+const cv = document.getElementById('globe'), g = cv.getContext('2d');
+let vx = .004, vy = .001, drag = null;
+
+// Turn every point by angles a (left-right) and b (up-down)
+function rotate(a, b) {
+  pts.forEach(p => {
+    const x = p.x * Math.cos(a) - p.z * Math.sin(a), z = p.x * Math.sin(a) + p.z * Math.cos(a);
+    const y = p.y * Math.cos(b) - z * Math.sin(b);
+    p.z = p.y * Math.sin(b) + z * Math.cos(b); p.x = x; p.y = y;
+  });
+}
+function draw() {
+  const w = cv.clientWidth, h = cv.clientHeight, d = devicePixelRatio || 1;
+  if (cv.width !== Math.round(w * d)) { cv.width = w * d; cv.height = h * d; }
+  g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h);
+  const R = Math.min(w, h) * .39;
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  [...pts].sort((a, b) => a.z - b.z).forEach(p => {   // far words first
+    const x = w / 2 + p.x * R, y = h / 2 + p.y * R, near = (p.z + 1) / 2;
+    g.globalAlpha = .15 + near * .35; g.strokeStyle = '#a970ff';
+    g.beginPath(); g.moveTo(w / 2, h / 2); g.lineTo(x, y); g.stroke();
+    g.globalAlpha = .35 + near * .65; g.fillStyle = ['#ff8cc6','#c7a2ff','#7ecbff'][words.indexOf(p.w) % 3];
+    g.font = `600 ${11 + near * (w > 420 ? 14 : 8)}px Sora, sans-serif`; g.fillText(p.w, x, y);
+  });
+  g.globalAlpha = 1;
+}
+function spin() { if (!drag) rotate(vx, vy); draw(); requestAnimationFrame(spin); }
+cv.onpointerdown = e => { drag = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); };
+cv.onpointermove = e => {
+  if (!drag) return;
+  rotate(-(e.clientX - drag[0]) * .006, -(e.clientY - drag[1]) * .006);
+  drag = [e.clientX, e.clientY]; if (still) draw();
+};
+cv.onpointerup = cv.onpointercancel = () => drag = null;
+rotate(.5, .3);
+still ? (draw(), addEventListener('resize', draw)) : spin();
+</script>
+</body>
+</html>
